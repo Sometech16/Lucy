@@ -3,7 +3,6 @@
 
 import * as React from "react";
 import { AlertCircle, RefreshCw } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export interface ErrorStateProps {
   title?: string;
@@ -27,7 +26,7 @@ export function ErrorState({
       role="alert"
       className={`
         flex flex-col items-center justify-center
-        rounded-xl border border-red-100
+        rounded-xl border border-red-200
         bg-red-50/50 p-8 text-center
         ${className}
       `}
@@ -45,15 +44,24 @@ export function ErrorState({
       </p>
 
       {onRetry && (
-        <Button
-          variant="secondary"
-          size="md"
+        <button
+          type="button"
           onClick={onRetry}
-          leftIcon={<RefreshCw className="h-4 w-4" />}
-          className="mt-5"
+          className="
+            mt-5 inline-flex items-center justify-center gap-2
+            rounded-lg border border-[#9FD6D2]
+            bg-white px-4 py-2.5 text-sm font-medium
+            text-[#466978] transition-colors
+            hover:bg-[#C5FCEE]
+            focus-visible:outline-none
+            focus-visible:ring-2
+            focus-visible:ring-[#608C97]
+            focus-visible:ring-offset-2
+          "
         >
+          <RefreshCw className="h-4 w-4" />
           {retryLabel}
-        </Button>
+        </button>
       )}
     </div>
   );
